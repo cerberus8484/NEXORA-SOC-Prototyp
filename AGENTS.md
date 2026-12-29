@@ -29,9 +29,10 @@ npm test
 **Full-Stack lokal in Docker (Postgres + API + React-Frontend, Hot-Reload):**
 
 ```bash
+echo "ADMIN_PASSWORD=Dev-$(openssl rand -hex 8)-A1" > .env   # einmalig, eigenes Login-Passwort
 docker compose -f docker-compose.dev.yml up -d
 # Frontend: http://localhost:5173 · API: http://localhost:3000
-# Login: admin@nexora.example / DevAdmin123! (Dev-Seed)
+# Login: admin@nexora.example / ADMIN_PASSWORD aus .env
 # Erster Start: langsam (npm install in Containern) — danach schnell.
 ```
 

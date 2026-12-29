@@ -6,7 +6,7 @@ import { test, expect } from '@playwright/test';
 // end-to-end: echter Login, echte 401, echte RequireAuth-Umleitung, echte Cookie-Session.
 
 const ADMIN_EMAIL = process.env.E2E_ADMIN_EMAIL ?? 'e2e-admin@nexora.example';
-const ADMIN_PASSWORD = process.env.E2E_ADMIN_PASSWORD ?? 'E2eAdmin123!';
+const ADMIN_PASSWORD = process.env.E2E_ADMIN_PASSWORD ?? '';
 
 test.describe('Auth gegen echtes Backend', () => {
   test('unauthentifiziert → RequireAuth leitet auf /login', async ({ page }) => {

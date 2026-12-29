@@ -177,7 +177,8 @@
     <h2><span class="num">03</span> Lokale Installation (Dev)</h2>
     <h3>Variante A — Full-Stack in Docker (empfohlen, Hot-Reload)</h3>
     <p>Postgres + API + Frontend in Containern. Quelle: <code>docker-compose.dev.yml</code>.</p>
-<pre>docker compose -f docker-compose.dev.yml up -d
+<pre>echo "ADMIN_PASSWORD=Dev-$(openssl rand -hex 8)-A1" > .env   # einmalig, eigenes Login-Passwort
+docker compose -f docker-compose.dev.yml up -d
 docker compose -f docker-compose.dev.yml logs -f api web
 docker compose -f docker-compose.dev.yml down</pre>
     <table class="doc-table">
@@ -192,7 +193,7 @@ docker compose -f docker-compose.dev.yml down</pre>
     <div class="info-box"><strong>Erster Start ist langsam</strong> (<code>npm install</code> in beiden Containern). Danach liegen die
     <code>node_modules</code> in Named Volumes — Start ist schnell.</div>
     <div class="ok-box"><strong>Dev-Seed-Login</strong> (automatisch idempotent angelegt):
-    <code>admin@nexora.example</code> / <code>DevAdmin123!</code></div>
+    <code>admin@nexora.example</code> / dein <code>ADMIN_PASSWORD</code> aus der <code>.env</code></div>
     <div class="warn-box">Alle Dev-Secrets in <code>docker-compose.dev.yml</code> (<code>JWT_SECRET=dev-only-…</code>, <code>DB_PASSWORD=devpassword</code>)
     sind <strong>nur für lokale Entwicklung</strong> — niemals in Prod.</div>
 

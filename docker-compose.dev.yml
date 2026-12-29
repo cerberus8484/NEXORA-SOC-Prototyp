@@ -1,6 +1,7 @@
 # ── SOC Ticket Tool — Lokaler Full-Stack (Dev) ────────────────
 #
 # Alles in Containern, mit Hot-Reload:
+#   Einmalig: ADMIN_PASSWORD=<eigenes Passwort> in .env (Repo-Root) eintragen
 #   Start:   docker compose -f docker-compose.dev.yml up -d
 #   Logs:    docker compose -f docker-compose.dev.yml logs -f api web
 #   Stoppen: docker compose -f docker-compose.dev.yml down
@@ -73,7 +74,7 @@ services:
       CORS_ORIGINS: http://localhost:5173
       # Initialer Admin (wird nur angelegt wenn nicht vorhanden)
       ADMIN_EMAIL:    admin@nexora.example
-      ADMIN_PASSWORD: DevAdmin123!
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?ADMIN_PASSWORD in .env setzen}
       WEBHOOK_SECRET_GENERIC: dev-webhook-secret
       LOG_LEVEL: debug
       # Datei-Watching über Windows-Bind-Mounts braucht Polling

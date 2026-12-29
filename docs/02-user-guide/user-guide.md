@@ -73,7 +73,7 @@ http://localhost:5173
 **Dev-Konto (Lokal):**
 ```
 E-Mail: admin@nexora.example
-Passwort: DevAdmin123!
+Passwort: dein ADMIN_PASSWORD aus der .env
 ```
 
 ### Passwort ändern

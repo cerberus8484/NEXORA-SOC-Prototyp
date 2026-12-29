@@ -109,6 +109,7 @@ Startet Postgres + API + Frontend in Containern. Quelle: `docker-compose.dev.yml
 
 ```bash
 # Im Repo-Root:
+echo "ADMIN_PASSWORD=Dev-$(openssl rand -hex 8)-A1" > .env   # einmalig, eigenes Login-Passwort
 docker compose -f docker-compose.dev.yml up -d
 
 # Logs verfolgen:
@@ -135,7 +136,7 @@ Start ist schnell.
 
 ```
 E-Mail:    admin@nexora.example
-Passwort:  DevAdmin123!
+Passwort:  dein ADMIN_PASSWORD aus der .env
 ```
 
 > Alle Dev-Secrets in `docker-compose.dev.yml` (z. B. `JWT_SECRET=dev-only-…`,

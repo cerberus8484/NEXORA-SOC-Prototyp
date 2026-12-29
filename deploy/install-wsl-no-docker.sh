@@ -8,7 +8,14 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 STATE_DIR="$HOME/.local/state/nexora-wsl"
 NVM_DIR="$HOME/.nvm"
 ADMIN_EMAIL="admin@nexora.example"
-ADMIN_PASSWORD="DevAdmin123!"
+PASSWORD_FILE="$STATE_DIR/admin-password"
+
+# Kein festes Passwort im Repo: einmal zufaellig erzeugen und lokal merken.
+if [ -z "${ADMIN_PASSWORD:-}" ]; then
+  mkdir -p "$STATE_DIR"
+  [ -s "$PASSWORD_FILE" ] || ( umask 077; echo "Dev-$(od -An -N8 -tx1 /dev/urandom | tr -d ' \n')-A1" > "$PASSWORD_FILE" )
+  ADMIN_PASSWORD="$(cat "$PASSWORD_FILE")"
+fi
 
 fail() {
   echo "ERROR: $1" >&2

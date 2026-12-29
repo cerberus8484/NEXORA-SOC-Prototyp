@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { defineConfig, devices } from '@playwright/test';
 
 /**
@@ -9,6 +10,8 @@ import { defineConfig, devices } from '@playwright/test';
  */
 const FE_PORT = Number(process.env.E2E_REAL_PORT ?? 5174);
 const BE_PORT = Number(process.env.E2E_REAL_API_PORT ?? 3001);
+// Je Lauf zufaellig; Test-Worker erben die Variable und melden sich damit an.
+process.env.E2E_ADMIN_PASSWORD ??= `E2e-${randomUUID()}-A1`;
 const BASE_URL = `http://localhost:${FE_PORT}`;
 
 export default defineConfig({
@@ -37,7 +40,7 @@ export default defineConfig({
         // JWT_SECRET muss >= 32 Zeichen sein (AuthService-Guard); kein echtes Secret.
         JWT_SECRET:     'e2e-test-secret-min-32-chars-0123456789',
         ADMIN_EMAIL:    'e2e-admin@nexora.example',
-        ADMIN_PASSWORD: 'E2eAdmin123!',
+        ADMIN_PASSWORD: process.env.E2E_ADMIN_PASSWORD,
         // E2E-Fixture: kein Erstanmeldungs-Passwortwechsel — der Auth-Smoke prüft den
         // Login→Dashboard-Rand, nicht den Passwort-Lifecycle.
         ADMIN_MUST_CHANGE_PASSWORD: 'false',

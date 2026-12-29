@@ -10,6 +10,7 @@
 #                    · wazuh(siem). Ein Image, COLLECTOR_KIND wählt das Plugin. Alle posten
 #                    EventEnvelopeV1 gegen den Intake (Lab: Replay-Fixtures).
 #
+# Einmalig: ADMIN_PASSWORD=<eigenes Passwort> in deploy/lab/.env eintragen
 # Start:  docker compose -f deploy/lab/docker-compose.lab.yml up -d --build
 # Smoke:  curl localhost:8081/health   (intake)
 #         curl localhost:808{2,3,4,5}/health   (conntrack · ids · firewall · siem)
@@ -218,7 +219,7 @@ services:
       DB_SSL: "false"
       JWT_SECRET: lab-only-jwt-secret
       ADMIN_EMAIL: admin@nexora.example
-      ADMIN_PASSWORD: DevAdmin123!
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?ADMIN_PASSWORD in .env setzen}
       # HMAC-Secret des Data-Plane-Ingress = INGRESS_SECRET des Outbox-Workers.
       WEBHOOK_SECRET_DATAPLANE: lab-ingress-secret
       LOG_LEVEL: info

@@ -84,6 +84,7 @@ leitet API-Anfragen an `http://localhost:3000` weiter.
 Alternativ startet Docker Compose einen lokalen Entwicklungsstack mit PostgreSQL:
 
 ```bash
+echo "ADMIN_PASSWORD=Dev-$(openssl rand -hex 8)-A1" > .env   # einmalig, eigenes Login-Passwort
 docker compose -f docker-compose.dev.yml up -d
 docker compose -f docker-compose.dev.yml logs -f api web
 ```
@@ -226,6 +227,7 @@ requests to `http://localhost:3000`.
 Alternatively, Docker Compose starts a local development stack with PostgreSQL:
 
 ```bash
+echo "ADMIN_PASSWORD=Dev-$(openssl rand -hex 8)-A1" > .env   # once: your own login password
 docker compose -f docker-compose.dev.yml up -d
 docker compose -f docker-compose.dev.yml logs -f api web
 ```

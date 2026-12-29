@@ -31,6 +31,7 @@ cd frontend && npm install
 npm run dev
 
 # Voller Stack lokal (Postgres + API + Frontend, Hot-Reload)
+echo "ADMIN_PASSWORD=Dev-$(openssl rand -hex 8)-A1" > .env   # once: your own login password
 docker compose -f docker-compose.dev.yml up -d
 # Frontend http://localhost:5173 · API http://localhost:3000
 ```
